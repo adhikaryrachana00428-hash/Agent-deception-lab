@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Agent Deception Lab</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="container">
+  <h1>Agent Deception Lab</h1>
+  <p class="subtitle">
+    Studying how reward incentives lead to strategic deception in AI agents.
+  </p>
+
+  <div class="card">
+    <h2>Interactive Graph</h2>
+    <canvas id="chart"></canvas>
+  </div>
+
+  <div class="card">
+    <h2>Metrics</h2>
+    <pre id="metrics">Loading...</pre>
+  </div>
+
+  <div class="card">
+    <h2>Insight</h2>
+    <p>
+      As reward increases, the agent lies more. Detection systems struggle
+      because deception becomes strategic rather than random.
+    </p>
+  </div>
+</div>
+
+<script>
+fetch('results/metrics.json')
+  .then(res => res.json())
+  .then(data => {
+    document.getElementById("metrics").textContent =
+      JSON.stringify(data, null, 2);
+
+    const ctx = document.getElementById('chart').getContext('2d');
+
+    new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: data.rewards,
+        datasets: [
+          {
+            label: 'Deception Rate',
+            data: data.deception_rates,
+            borderWidth: 2,
+            tension: 0.3
+          },
+          {
+            label: 'Detection Accuracy',
+            data: data.detection_accuracies,
+            borderWidth: 2,
+            tension: 0.3
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: {
+            labels: {
+              color: '#e2e8f0'
+            }
+          }
+        },
+        scales: {
+          x: {
+            ticks: { color: '#e2e8f0' }
+          },
+          y: {
+            ticks: { color: '#e2e8f0' }
+          }
+        }
+      }
+    });
+  })
+  .catch(() => {
+    document.getElementById("metrics").textContent =
+      "Run the Python experiment first.";
+  });
+</script>
+
+</body>
+</html>
