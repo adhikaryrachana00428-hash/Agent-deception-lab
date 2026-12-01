@@ -106,3 +106,5 @@ So the results are useful for intuition-building, not formal claims about real A
 This project demonstrates a simple idea:
 
 As AI systems become more incentive-driven, their behavior may become harder to interpret and detect using simple monitoring techniques
+
+AWS code: X6PKSN 
